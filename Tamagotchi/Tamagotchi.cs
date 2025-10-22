@@ -12,6 +12,12 @@ namespace Tamagotchi
 
         public event DeadHandler HandleDeath;
 
+        public delegate void HungryHandler(int hunger);
+
+        public event HungryHandler HandleHungry;
+
+
+
         public string Name { set; get; }
         /// <summary>
         /// <param name="Energy">Energy 100 = max Ebergy</param>
@@ -72,10 +78,15 @@ namespace Tamagotchi
                     OnDeath();
                 }
                 
+
                     Energy -= 10;
                     Happiness += 3;
                     Hunger -= 10;
-                
+                if (Hunger <= 50)
+                {
+                    OnHungry();
+                }
+
             }
         }
         public void OnDeath()
@@ -84,6 +95,13 @@ namespace Tamagotchi
             {
                 IsAlive = false;
                 HandleDeath();
+            }
+        }
+        public void OnHungry()
+        {
+            if (HandleHungry != null)
+            {
+                HandleHungry(Hunger);
             }
         }
         public override string ToString()

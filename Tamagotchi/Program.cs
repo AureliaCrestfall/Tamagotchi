@@ -6,6 +6,7 @@
         {
             Tamagotchi Testmachi = new Tamagotchi("test");
             Testmachi.HandleDeath += Testmachi_HandleDeath;
+            Testmachi.HandleHungry += Testmachi_HandleHungry;
             for (int i = 0; i < 15; i++)
             {
                 Console.WriteLine(Testmachi.ToString());
@@ -13,6 +14,11 @@
             }
             Console.WriteLine(Testmachi.ToString());
 
+        }
+
+        private static void Testmachi_HandleHungry(int hunger)
+        {
+            Console.WriteLine($"it is {hunger}% hungry");
         }
 
         private static void Testmachi_HandleDeath()
